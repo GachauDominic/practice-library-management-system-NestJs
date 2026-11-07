@@ -16,7 +16,7 @@ Run the commands below from the repository root:
 pnpm install
 ```
 
-Create `api/.env` with your hosted PostgreSQL connection string as `DATABASE_URL`. Keep `.env` private and out of Git.
+Copy `api/.env.example` to `api/.env` and set `DATABASE_URL` to your PostgreSQL connection string. The example is configured for a local PostgreSQL server; for a hosted database, use the connection string provided by your host. Keep `api/.env` private and out of Git.
 
 Generate Prisma Client and create/apply the development migration:
 
@@ -42,7 +42,7 @@ pnpm db:seed
 
 The seed script uses `upsert`, so it can be run repeatedly without duplicating the genre or book rows. It uses deterministic placeholder ISBN values for this sample catalog; replace them with real ISBNs before using the data in a real library.
 
-The Prisma Client generator writes generated code to `api/generated/prisma`; that folder is build output and should not be committed. Commit migration files created under `api/prisma/migrations/`.
+The Prisma Client generator writes generated code to `api/src/generated/prisma`; that folder is build output and should not be committed. Commit migration files created under `api/prisma/migrations/`.
 
 ## Schema Decisions
 
