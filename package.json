@@ -1,12 +1,32 @@
 {
-  "name": "library-catalog-data-layer",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "library-catalog-api-data-layer",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "nest build --config api/nest-cli.json --path api/tsconfig.json",
+    "start": "node api/dist/main.js",
+    "start:dev": "nest start --config api/nest-cli.json --path api/tsconfig.json --watch",
+    "db:generate": "prisma generate --config api/prisma.config.ts",
+    "db:migrate": "prisma migrate dev --config api/prisma.config.ts",
+    "db:seed": "prisma db seed --config api/prisma.config.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "dotenv": "^16.6.0",
+    "prisma": "^7.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
 }

@@ -10,15 +10,13 @@ This starter scaffolds a minimal NestJS API and Prisma data layer for a library 
 
 ## Configure and run
 
-From Git Bash, enter the API directory:
+Run the commands below from the repository root:
 
 ```bash
-cd api
 pnpm install
-cp .env.example .env
 ```
 
-Edit `api/.env` and replace the placeholder with your hosted PostgreSQL connection string. Keep `.env` private and out of Git.
+Create `api/.env` with your hosted PostgreSQL connection string as `DATABASE_URL`. Keep `.env` private and out of Git.
 
 Generate Prisma Client and create/apply the development migration:
 
@@ -34,7 +32,7 @@ pnpm db:seed
 pnpm start:dev
 ```
 
-The API listens on port `3000` by default. Set `PORT` in `.env` to change it.
+The API listens on port `3000` by default. Set `PORT` in `api/.env` to change it.
 
 Seed the database with four genres and sixteen books:
 
