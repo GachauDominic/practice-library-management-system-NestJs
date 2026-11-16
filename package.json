@@ -1,34 +1,47 @@
 {
-  "name": "library-catalog-api-data-layer",
+  "name": "my-app-1",
   "private": true,
+  "packageManager": "pnpm@11.28.5",
   "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "scripts": {
-    "build": "nest build --config api/nest-cli.json --path api/tsconfig.json",
-    "start": "node api/dist/main.js",
-    "dev": "nest start --config api/nest-cli.json --path api/tsconfig.json --watch",
-    "db:generate": "prisma generate --config api/prisma.config.ts",
-    "db:migrate": "prisma migrate dev --config api/prisma.config.ts",
-    "db:seed": "prisma db seed --config api/prisma.config.ts"
+    "build": "tsdown",
+    "composer:deploy": "prisma deploy",
+    "composer:dev": "prisma dev",
+    "contract:emit": "prisma contract emit",
+    "db:init": "prisma db init",
+    "db:update": "prisma db update",
+    "db:verify": "prisma db verify",
+    "deploy": "pnpm run build && pnpm run composer:deploy",
+    "dev": "tsx watch src/main.ts",
+    "dev:composer": "pnpm run build && pnpm run composer:dev",
+    "migrate": "prisma db migrate",
+    "migration:plan": "prisma migration plan",
+    "migration:show": "prisma migration show",
+    "migration:status": "prisma migration status",
+    "start": "node dist/server.mjs"
   },
   "dependencies": {
-    "@nestjs/common": "^12.4.2",
-    "@nestjs/config": "^12.1.1",
-    "@nestjs/core": "^12.4.2",
-    "@nestjs/platform-express": "^12.4.2",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
+    "@nestjs/common": "^12.5.0",
+    "@nestjs/core": "^12.5.0",
+    "@nestjs/platform-express": "^12.5.0",
+    "@prisma/composer": "0.39.0",
+    "@prisma/composer-prisma-cloud": "0.39.0",
+    "@prisma/orm-postgres": "8.0.0-rc.24",
+    "alchemy": "2.0.0-beta.87",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
-    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.12",
+    "@prisma/dev": "0.25.2",
     "@types/node": "^26.6.6",
-    "@types/pg": "^8.23.1",
-    "dotenv": "^18.0.10",
-    "prisma": "^8.0.0-rc.33",
+    "prisma": "8.0.0-rc.33",
+    "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
