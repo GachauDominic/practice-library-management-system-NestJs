@@ -1,4 +1,3 @@
-# my-app-1
 
 A minimal nest app with Prisma 8 and Prisma Composer.
 
