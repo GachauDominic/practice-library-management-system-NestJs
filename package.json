@@ -1,5 +1,5 @@
 {
-  "name": "my-app-1",
+  "name": "todo-manager",
   "private": true,
   "packageManager": "pnpm@11.28.5",
   "type": "module",
@@ -40,6 +40,7 @@
   "devDependencies": {
     "@prisma/dev": "0.25.2",
     "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
     "prisma": "8.0.0-rc.33",
     "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
